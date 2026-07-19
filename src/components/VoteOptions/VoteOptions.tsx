@@ -1,11 +1,12 @@
-import type { Votes } from "../../types/votes";
+import type { VoteType } from "../../types/votes";
 import css from "./VoteOptions.module.css";
 
 interface VoteOptionsProps {
-  onVote: (key: keyof Votes) => void;
+  onVote: (key: VoteType) => void;
   onReset: () => void;
   canReset: boolean;
 }
+
 export default function VoteOptions({
   onVote,
   onReset,
@@ -22,6 +23,7 @@ export default function VoteOptions({
       <button onClick={() => onVote("bad")} className={css.button}>
         Bad
       </button>
+
       {canReset && (
         <button onClick={onReset} className={`${css.button} ${css.reset}`}>
           Reset
